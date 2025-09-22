@@ -3,23 +3,40 @@ package ua.opnu;
 
 public class TimeSpan {
 
-    // TODO: add class fields
+    private int hours;
+    private int minutes;
 
     TimeSpan(int hours, int minutes) {
-        // TODO: write constructor body
+        if (hours < 0 || (minutes < 0 || minutes >= 60)) {
+            this.hours = 0;
+            this.minutes = 0;
+            return;
+        }
+        this.hours = hours;
+        this.minutes = minutes;
     }
 
-    int getHours() {
-        return 0;
+    public int getHours() {
+        return this.hours;
     }
 
-    int getMinutes() {
-        // TODO: write method body
-        return 0;
+    public int getMinutes() {
+        return this.minutes;
     }
 
-    void add(int hours, int minutes) {
-        // TODO: write method body
+    void add(int addingHours, int addingMinutes) {
+        // Якщо данні не валідні
+        if (!(addingHours > 0 || (addingMinutes > 0 && addingMinutes <= 60))) {
+            return;
+        }
+
+        this.hours += addingHours;
+        this.minutes += addingMinutes;
+
+        if (this.minutes >= 60) {
+            this.hours += this.minutes / 60;
+            this.minutes = this.minutes % 60;
+        }
     }
 
     void addTimeSpan(TimeSpan timespan) {
