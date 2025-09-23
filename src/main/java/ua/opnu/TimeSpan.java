@@ -71,6 +71,16 @@ public class TimeSpan {
     }
 
     public void scale(int factor) {
-        // TODO: write method body
+        if (factor <= 0) {
+            return;
+        }
+
+        int refactor = this.getTotalMinutes() * factor;
+
+        int newHours = refactor / 60;
+        int newMinutes = refactor - (newHours * 60);
+
+        this.hours = newHours;
+        this.minutes = newMinutes;
     }
 }
