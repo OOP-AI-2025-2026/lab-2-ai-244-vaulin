@@ -1,27 +1,42 @@
 package ua.opnu;
 
 public class BankAccount {
-    String name;
     double balance;
-    double transactionFee;
+    double transactionFee = 0;
 
     void deposit(double amount) {
-        // TODO: modify method body
-        balance = balance + amount;
+        if (amount < 0) {
+            return;
+        }
+        this.balance = this.balance + amount;
     }
 
-    double getBalance() {
+    public double getBalance() {
         return this.balance;
     }
 
     boolean withdraw(double amount) {
-        // TODO: modify method body
-        balance = balance - amount;
+        if (amount <= 0 || amount >= this.balance) {
+            return false;
+        }
+
+        double resultOfWriteOffMoney = (this.balance - amount) - this.transactionFee;
+        if (resultOfWriteOffMoney < 0) {
+            return false;
+        }
+
+        this.balance = resultOfWriteOffMoney;
         return true;
     }
 
     boolean transfer(BankAccount receiver, double amount) {
-        // TODO: modify method body
-        return false;
+        if (amount <= 0 || amount >= this.balance) {
+            return false;
+        }
+
+        this.balance = (this.balance - amount) - this.transactionFee;
+
+        receiver.deposit(amount);
+        return true;
     }
 }
