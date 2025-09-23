@@ -39,21 +39,10 @@ public class TimeSpan {
     }
 
     void addTimeSpan(TimeSpan timespan) {
-        int addingHours = timespan.getHours();
-        int addingMinutes = timespan.getMinutes();
+        int ExternalAddingHours = timespan.getHours();
+        int ExternalAddingMinutes = timespan.getMinutes();
 
-        if (addingHours < 0 || (addingMinutes < 0 || addingMinutes >= 60)) {
-            return;
-        }
-
-        this.hours += addingHours;
-        this.minutes += addingMinutes;
-
-        if (this.minutes >= 60) {
-            this.hours += this.minutes / 60;
-            this.minutes = this.minutes % 60;
-        }
-
+        this.add(ExternalAddingHours, ExternalAddingMinutes);
     }
 
     double getTotalHours() {
