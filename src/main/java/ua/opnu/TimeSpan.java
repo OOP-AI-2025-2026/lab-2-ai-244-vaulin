@@ -2,12 +2,13 @@ package ua.opnu;
 
 
 public class TimeSpan {
+    private final int ONE_HOUR_IN_MINUTES = 60;
 
     private int hours;
     private int minutes;
 
     public TimeSpan(int hours, int minutes) {
-        if (hours < 0 || (minutes < 0 || minutes >= 60)) {
+        if (hours < 0 || (minutes < 0 || minutes >= ONE_HOUR_IN_MINUTES)) {
             this.hours = 0;
             this.minutes = 0;
             return;
@@ -25,16 +26,16 @@ public class TimeSpan {
     }
 
     public void add(int addingHours, int addingMinutes) {
-        if (addingHours < 0 || (addingMinutes < 0 || addingMinutes >= 60)) {
+        if (addingHours < 0 || (addingMinutes < 0 || addingMinutes >= ONE_HOUR_IN_MINUTES)) {
             return;
         }
 
         this.hours += addingHours;
         this.minutes += addingMinutes;
 
-        if (this.minutes >= 60) {
-            this.hours += this.minutes / 60;
-            this.minutes = this.minutes % 60;
+        if (this.minutes >= ONE_HOUR_IN_MINUTES) {
+            this.hours += this.minutes / ONE_HOUR_IN_MINUTES;
+            this.minutes = this.minutes % ONE_HOUR_IN_MINUTES;
         }
     }
 
@@ -46,11 +47,11 @@ public class TimeSpan {
     }
 
     public double getTotalHours() {
-        return this.hours + ((double) this.minutes / 60);
+        return this.hours + ((double) this.minutes / ONE_HOUR_IN_MINUTES);
     }
 
     public int getTotalMinutes() {
-        return (this.hours * 60) + this.minutes;
+        return (this.hours * ONE_HOUR_IN_MINUTES) + this.minutes;
     }
 
     public void subtract(TimeSpan span) {
@@ -66,7 +67,7 @@ public class TimeSpan {
 
         if (this.minutes < 0) {
             this.hours--;
-            this.minutes = 60 + this.minutes;
+            this.minutes = ONE_HOUR_IN_MINUTES + this.minutes;
         }
     }
 
@@ -77,8 +78,8 @@ public class TimeSpan {
 
         int refactor = this.getTotalMinutes() * factor;
 
-        int newHours = refactor / 60;
-        int newMinutes = refactor - (newHours * 60);
+        int newHours = refactor / ONE_HOUR_IN_MINUTES;
+        int newMinutes = refactor - (newHours * ONE_HOUR_IN_MINUTES);
 
         this.hours = newHours;
         this.minutes = newMinutes;
