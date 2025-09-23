@@ -76,10 +76,10 @@ public class TimeSpan {
             return;
         }
 
-        int refactor = this.getTotalMinutes() * factor;
+        int factored = this.getTotalMinutes() * factor;
 
-        int newHours = refactor / ONE_HOUR_IN_MINUTES;
-        int newMinutes = refactor - (newHours * ONE_HOUR_IN_MINUTES);
+        int newHours = factored / ONE_HOUR_IN_MINUTES;
+        int newMinutes = factored - (newHours * ONE_HOUR_IN_MINUTES);
 
         this.hours = newHours;
         this.minutes = newMinutes;
