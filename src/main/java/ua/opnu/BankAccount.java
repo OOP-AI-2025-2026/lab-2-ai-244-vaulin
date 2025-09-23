@@ -5,7 +5,9 @@ public class BankAccount {
     double transactionFee = 0;
 
     void deposit(double amount) {
-        if (amount < 0) { return; }
+        if (amount < 0) {
+            return;
+        }
         this.balance = this.balance + amount;
     }
 
@@ -14,17 +16,23 @@ public class BankAccount {
     }
 
     boolean withdraw(double amount) {
-        if (amount <= 0 || amount >= this.balance) { return false; };
-        
+        if (amount <= 0 || amount >= this.balance) {
+            return false;
+        }
+
         double resultOfWriteOffMoney = (this.balance - amount) - this.transactionFee;
-        if (resultOfWriteOffMoney < 0) { return false; };
+        if (resultOfWriteOffMoney < 0) {
+            return false;
+        }
 
         this.balance = resultOfWriteOffMoney;
         return true;
     }
 
     boolean transfer(BankAccount receiver, double amount) {
-        if (amount <= 0 || amount >= this.balance) { return false; };
+        if (amount <= 0 || amount >= this.balance) {
+            return false;
+        }
 
         this.balance = (this.balance - amount) - this.transactionFee;
 
