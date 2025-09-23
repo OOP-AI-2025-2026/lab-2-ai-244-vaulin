@@ -1,6 +1,5 @@
 package ua.opnu;
 
-
 public class TimeSpan {
     private final int ONE_HOUR_IN_MINUTES = 60;
 

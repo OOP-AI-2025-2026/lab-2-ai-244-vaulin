@@ -33,6 +33,7 @@ public class Student {
 
     public int getTuition() {
         int MONEY_FOR_ONE_YEAR_STUDDING = 20000;
+
         this.moneyPaidOffStudding = MONEY_FOR_ONE_YEAR_STUDDING * this.yearOfStudding;
         return this.moneyPaidOffStudding;
     }
