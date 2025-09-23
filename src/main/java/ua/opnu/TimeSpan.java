@@ -6,7 +6,7 @@ public class TimeSpan {
     private int hours;
     private int minutes;
 
-    TimeSpan(int hours, int minutes) {
+    public TimeSpan(int hours, int minutes) {
         if (hours < 0 || (minutes < 0 || minutes >= 60)) {
             this.hours = 0;
             this.minutes = 0;
@@ -24,7 +24,7 @@ public class TimeSpan {
         return this.minutes;
     }
 
-    void add(int addingHours, int addingMinutes) {
+    public void add(int addingHours, int addingMinutes) {
         if (addingHours < 0 || (addingMinutes < 0 || addingMinutes >= 60)) {
             return;
         }
@@ -38,26 +38,26 @@ public class TimeSpan {
         }
     }
 
-    void addTimeSpan(TimeSpan timespan) {
+    public void addTimeSpan(TimeSpan timespan) {
         int ExternalAddingHours = timespan.getHours();
         int ExternalAddingMinutes = timespan.getMinutes();
 
         this.add(ExternalAddingHours, ExternalAddingMinutes);
     }
 
-    double getTotalHours() {
+    public double getTotalHours() {
         return this.hours + ((double) this.minutes / 60);
     }
 
-    int getTotalMinutes() {
+    public int getTotalMinutes() {
         return (this.hours * 60) + this.minutes;
     }
 
-    void subtract(TimeSpan span) {
+    public void subtract(TimeSpan span) {
         // TODO: write method body
     }
 
-    void scale(int factor) {
+    public void scale(int factor) {
         // TODO: write method body
     }
 }
