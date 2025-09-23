@@ -25,8 +25,7 @@ public class TimeSpan {
     }
 
     void add(int addingHours, int addingMinutes) {
-        // Якщо данні не валідні
-        if (!(addingHours > 0 || (addingMinutes > 0 && addingMinutes <= 60))) {
+        if (addingHours < 0 || (addingMinutes < 0 || addingMinutes >= 60)) {
             return;
         }
 
