@@ -54,7 +54,20 @@ public class TimeSpan {
     }
 
     public void subtract(TimeSpan span) {
-        // TODO: write method body
+        int externalHours = span.getHours();
+        int externalMinutes = span.getMinutes();
+
+        if (span.getTotalMinutes() > this.getTotalMinutes()) {
+            return;
+        }
+
+        this.hours -= externalHours;
+        this.minutes -= externalMinutes;
+
+        if (this.minutes < 0) {
+            this.hours--;
+            this.minutes = 60 + this.minutes;
+        }
     }
 
     public void scale(int factor) {
