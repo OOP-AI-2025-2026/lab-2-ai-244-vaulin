@@ -1,7 +1,6 @@
 package ua.opnu;
 
 public class BankAccount {
-    String name;
     double balance;
     double transactionFee = 0;
 
@@ -16,11 +15,11 @@ public class BankAccount {
 
     boolean withdraw(double amount) {
         if (amount <= 0 || amount >= this.balance) { return false; };
-        double result = (this.balance - amount) - this.transactionFee;
+        
+        double resultOfWriteOffMoney = (this.balance - amount) - this.transactionFee;
+        if (resultOfWriteOffMoney < 0) { return false; };
 
-        if (result < 0) { return false; };
-
-        this.balance = result;
+        this.balance = resultOfWriteOffMoney;
         return true;
     }
 
